@@ -38,7 +38,7 @@ const friendLinks = [
 export default function Footer() {
 	return (
 		<footer className="lg:mt-4 flex flex-col justify-center gap-4 max-lg:gap-4 max-lg:py-3">
-			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-1 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-2">
+			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-2">
 				<div className="col-start-1 row-start-1 flex items-center gap-4">
 					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl">Friends</span>
 					<div className="flex items-center -space-x-1.5">
@@ -66,7 +66,7 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<nav aria-label="Footer navigation" className="col-span-2 row-start-2 flex items-center justify-center gap-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 flex items-center justify-end gap-0 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-center">
 					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white sm:px-2 sm:text-xs lg:text-sm lg:no-underline">
 						<span className="hidden sm:inline">← </span>prev
 					</a>
@@ -78,7 +78,7 @@ export default function Footer() {
 					</a>
 				</nav>
 
-				<nav aria-label="Social links" className="col-start-2 row-start-1 flex items-center justify-end gap-0.5 sm:col-start-3 sm:gap-1">
+				<nav aria-label="Social links" className="col-span-2 row-start-2 flex items-center justify-center gap-0 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:justify-end sm:gap-1">
 					{socialLinks.map(({ href, label, icon, invertInDark }) => (
 						<a
 							key={label}
@@ -86,14 +86,14 @@ export default function Footer() {
 							target={href.startsWith("mailto:") ? undefined : "_blank"}
 							rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
 							aria-label={label}
-							className="relative inline-flex items-center justify-center rounded-full p-1.5 transition-colors before:absolute before:-inset-0.5 before:rounded-full before:transition-colors before:content-[''] hover:before:bg-black/10 dark:hover:before:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full p-0 transition-colors before:absolute before:-inset-0.5 before:rounded-full before:transition-colors before:content-[''] hover:before:bg-black/10 dark:hover:before:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-auto sm:p-1.5"
 						>
 							<Image
 								src={icon}
 								alt=""
 								width={24}
 								height={24}
-								className={`relative z-10 size-6 object-contain${invertInDark ? " dark:invert" : ""}`}
+								className={`relative z-10 size-6 object-contain sm:size-8${invertInDark ? " dark:invert" : ""}`}
 							/>
 						</a>
 					))}

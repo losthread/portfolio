@@ -44,7 +44,7 @@ export function HamburgerMenu({ links }: HamburgerMenuProps) {
       </button>
 
       {menuOpen && (
-        <nav className="absolute right-4 top-full z-50 flex w-40 flex-col gap-1 rounded-lg border border-foreground/10 bg-[#fcf8ef] p-2 shadow-[4px_4px_0_rgba(30,58,95,0.16)] dark:border-white/10 dark:bg-background dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] lg:hidden">
+        <nav className="absolute right-4 top-full z-50 flex w-36 flex-col gap-0.5 rounded-lg border border-foreground/10 bg-[#fcf8ef] p-1.5 shadow-[4px_4px_0_rgba(30,58,95,0.16)] dark:border-white/10 dark:bg-background dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] sm:w-40 sm:p-2 lg:hidden">
           {links.map(({ href, label }) => {
             const isActive =
               pathname === href ||
