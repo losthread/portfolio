@@ -35,12 +35,12 @@ export function BlogCard({ title, preview, slug, date }: BlogCardProps) {
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-3 z-20 h-6 w-20 rounded-sm border border-amber-200/50 bg-amber-100/55 shadow-sm backdrop-blur-[1px] dark:border-amber-100/15 dark:bg-amber-100/15"
+          className="pointer-events-none absolute -top-3 z-20 h-6 w-20 rounded-sm border border-amber-200/50 bg-amber-100/55 shadow-sm backdrop-blur-[1px] dark:hidden"
           style={getTapeStyle(slug)}
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-3 z-20 h-6 w-24 rounded-sm border border-amber-200/50 bg-amber-100/55 shadow-sm backdrop-blur-[1px] dark:border-amber-100/15 dark:bg-amber-100/15"
+          className="pointer-events-none absolute -bottom-3 z-20 h-6 w-24 rounded-sm border border-amber-200/50 bg-amber-100/55 shadow-sm backdrop-blur-[1px] dark:hidden"
           style={getBottomTapeStyle(slug)}
         />
         <time dateTime="2026-09-23" className="absolute right-5 top-4 font-sans text-xs text-muted-foreground dark:text-white/60">
@@ -49,7 +49,7 @@ export function BlogCard({ title, preview, slug, date }: BlogCardProps) {
         <h2 className="font-caveat text-2xl sm:text-3xl font-semibold leading-none decoration-foreground/50 underline-offset-4 transition-[text-decoration-color] group-hover:underline dark:text-white lg:text-4xl">
           {title}
         </h2>
-        <p className="font-sans dark:font-jetbrains-mono text-sm sm:text-base leading-relaxed opacity-80 dark:text-white/70 dark:opacity-100">
+        <p className="font-sans text-sm sm:text-base leading-relaxed opacity-80 dark:text-white/70 dark:opacity-100">
           {preview.split(/\s+/).slice(0, 6).join(" ")}
         </p>
       </article>

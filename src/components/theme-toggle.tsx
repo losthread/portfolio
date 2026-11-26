@@ -1,65 +1,74 @@
 "use client"
 
+import { useRef, useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
-import { useEffect, useRef, useState } from "react"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
+
+const subscribe = () => () => {}
+const getSnapshot = () => true
+const getServerSnapshot = () => false
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const reduceMotion = useReducedMotion()
 
-  useEffect(() => setMounted(true), [])
   if (!mounted) return <div className="w-9 h-9" />
 
   const isDark = theme === "dark"
 
   const handleToggle = () => {
     const next = isDark ? "light" : "dark"
+    const button = buttonRef.current
 
-    // Pin the splash origin to the button center
-    const btn = buttonRef.current
-    if (btn) {
-      const rect = btn.getBoundingClientRect()
-      const x = Math.round(rect.left + rect.width / 2)
-      const y = Math.round(rect.top + rect.height / 2)
-      document.documentElement.style.setProperty("--splash-x", `${x}px`)
-      document.documentElement.style.setProperty("--splash-y", `${y}px`)
+    if (button) {
+      const rect = button.getBoundingClientRect()
+      document.documentElement.style.setProperty("--splash-x", `${Math.round(rect.left + rect.width / 2)}px`)
+      document.documentElement.style.setProperty("--splash-y", `${Math.round(rect.top + rect.height / 2)}px`)
     }
 
-    // Fall back if View Transitions not supported
     if (!document.startViewTransition) {
       setTheme(next)
       return
     }
 
-    document.startViewTransition(() => {
-      setTheme(next)
-    })
+    document.startViewTransition(() => setTheme(next))
   }
 
   return (
     <button
       ref={buttonRef}
       id="theme-toggle"
+      type="button"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-pressed={isDark}
       onClick={handleToggle}
       className="
         relative w-9 h-9 rounded-full flex items-center justify-center
-        border border-transparent
-        hover:border-current hover:bg-black/5 dark:hover:bg-white/10
-        transition-colors duration-200 cursor-pointer
+        border border-foreground/5 bg-background
+        shadow-[3px_3px_7px_rgba(0,0,0,0.12),-3px_-3px_7px_rgba(255,255,255,0.65)]
+        transition-all duration-200 cursor-pointer
+        hover:border-foreground/10
+        hover:shadow-[4px_4px_9px_rgba(0,0,0,0.14),-4px_-4px_9px_rgba(255,255,255,0.7)]
+        active:shadow-inner
+        dark:shadow-[2px_3px_8px_rgba(0,0,0,0.32),-2px_-2px_7px_rgba(255,255,255,0.03),inset_0_1px_1px_rgba(255,255,255,0.045)]
+        dark:hover:shadow-[3px_4px_10px_rgba(0,0,0,0.38),-2px_-2px_8px_rgba(255,255,255,0.04),inset_0_1px_1px_rgba(255,255,255,0.06)]
       "
     >
-      {/* Sun */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="18" height="18"
-        viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" strokeWidth="2"
-        strokeLinecap="round" strokeLinejoin="round"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         style={{
           position: "absolute",
-          transition: "opacity 150ms, transform 250ms",
+          transition: reduceMotion ? "none" : "opacity 150ms, transform 250ms",
           opacity: isDark ? 0 : 1,
           transform: isDark ? "rotate(90deg) scale(0.4)" : "rotate(0deg) scale(1)",
         }}
@@ -75,16 +84,19 @@ export function ThemeToggle() {
         <line x1="16.95" y1="7.05" x2="19.78" y2="4.22" />
       </svg>
 
-      {/* Moon */}
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        width="18" height="18"
-        viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" strokeWidth="2"
-        strokeLinecap="round" strokeLinejoin="round"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         style={{
           position: "absolute",
-          transition: "opacity 150ms, transform 250ms",
+          transition: reduceMotion ? "none" : "opacity 150ms, transform 250ms",
           opacity: isDark ? 1 : 0,
           transform: isDark ? "rotate(0deg) scale(1)" : "rotate(-90deg) scale(0.4)",
         }}

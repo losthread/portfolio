@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function NotFound() {
   return (
-    <section className="flex flex-col items-center justify-center min-h-[60vh] gap-0 text-center px-4">
+    <section className="not-found-page flex flex-col items-center justify-center min-h-[60vh] gap-0 text-center px-4">
       <div className="relative w-64 h-64 overflow-hidden">
         <Image
           src="/kittu.png"
@@ -14,7 +14,7 @@ export default function NotFound() {
         />
       </div>
 
-      <div className="flex flex-col items-center gap-2">
+      <div className="-mt-3 flex flex-col items-center gap-2">
         <h1 className="font-caveat text-7xl font-bold tracking-wide">
           404
         </h1>

@@ -9,7 +9,7 @@ export default async function Blog() {
 			<div className="flex flex-col gap-1">
 				<h1 className="group relative inline-flex w-fit self-start px-3 py-1 lg:px-4 lg:py-2 -rotate-1 font-caveat mb-4 text-4xl lg:text-5xl font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0 dark:text-white">
 					<span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
-					<span className="relative z-10">Notes</span>
+					<span className="relative z-10">Blogs</span>
 				</h1>
 				{blogs.length === 0 ? (
 					<p className="mt-4 font-sans text-lg opacity-75 dark:text-white/70 dark:opacity-100">No blogs yet.</p>

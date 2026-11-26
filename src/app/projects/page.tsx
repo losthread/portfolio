@@ -50,7 +50,7 @@ export default function Projects() {
           <span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
           <span className="relative z-10 ">Builds</span>
         </h1>
-        <p className="font-sans dark:font-jetbrains-mono text-base sm:text-lg leading-relaxed dark:leading-[1.75] opacity-75 mt-4">
+        <p className="font-sans text-base sm:text-lg leading-relaxed dark:leading-[1.75] opacity-75 mt-4">
           A collection of things I have built and worked on.
         </p>
       </div>

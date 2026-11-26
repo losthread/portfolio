@@ -41,7 +41,7 @@ export default function TechStackMarquee() {
         {techStack.map((tech) => (
           <div
             key={tech.name}
-            className="flex size-15 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-lg border bg-black/5 shadow-sm dark:bg-white/10 lg:size-16"
+            className="flex size-14 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-lg border bg-black/5 shadow-sm dark:bg-white/10 sm:size-15 lg:size-16"
             aria-label={tech.name}
           >
             <Image
@@ -50,7 +50,7 @@ export default function TechStackMarquee() {
               width={44}
               height={44}
               unoptimized
-              className={`size-12 shrink-0 object-contain lg:size-13 ${
+              className={`size-11 shrink-0 object-contain sm:size-12 lg:size-13 ${
                 tech.invertInDark ? "dark:invert" : ""
               }`}
             />

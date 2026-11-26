@@ -9,6 +9,7 @@ const navigationLinks = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
+  { href: "/research", label: "Research" },
   { href: "/links", label: "Links" },
 ];
 

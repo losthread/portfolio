@@ -183,7 +183,7 @@ export function PaintStrokes() {
         </div>
 
         {/* Bottom Left Light Mode Brush Strokes (Pink, Light Blue, Soft Yellow) + Notebook Doodles */}
-        <div className="absolute bottom-0 left-0 w-105 h-95 sm:w-135 sm:h-115 opacity-40 mix-blend-multiply transform -translate-x-20 translate-y-12">
+        <div className="absolute bottom-0 left-0 w-80 h-80 sm:w-105 sm:h-95 opacity-40 mix-blend-multiply transform -translate-x-20 translate-y-12">
           <svg
             viewBox="0 0 500 450"
             className="w-full h-full"

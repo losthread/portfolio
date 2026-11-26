@@ -61,7 +61,7 @@ export function ProjectCard({
   );
 
   return (
-    <article className="page-reveal-card flex flex-col gap-6 overflow-hidden rounded-xl border border-foreground/15 bg-white/10 dark:border-white/15 dark:bg-black/5">
+    <article className="page-reveal-card relative z-10 flex flex-col gap-6 overflow-hidden rounded-xl border border-foreground/15 bg-background dark:border-white/15 dark:bg-card">
       {/* Conditionally render as an <a> if github exists, otherwise as a static <div> */}
       {github ? (
         <a
@@ -105,7 +105,7 @@ export function ProjectCard({
           )}
         </div>
 
-        <p className="font-sans dark:font-jetbrains-mono text-sm sm:text-base leading-relaxed opacity-80">
+        <p className="font-sans text-sm sm:text-base leading-relaxed opacity-80">
           {description}
         </p>
 
@@ -114,7 +114,7 @@ export function ProjectCard({
             {technologies.map((technology) => (
               <span
                 key={technology}
-                className="inline-flex items-center gap-1.5 rounded-md bg-foreground/10 px-2 py-0.5 font-sans dark:font-jetbrains-mono text-xs font-medium dark:bg-white/10"
+                className="inline-flex items-center gap-1.5 rounded-md bg-foreground/10 px-2 py-0.5 font-sans text-xs font-medium dark:bg-white/10"
               >
                 {technologyIcons[technology] && (
                   <Image

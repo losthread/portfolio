@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, inter.variable, jetBrainsMono.variable, headingFont.variable)}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col gap-3 px-4 py-3 relative sm:px-18 md:px-26 md:text-[17px] lg:gap-5 lg:px-50 lg:py-7 xl:px-80">
+      <body className="min-h-full flex flex-col gap-3 px-4 py-3 relative sm:px-18 md:px-18 md:text-[17px] lg:gap-5 lg:px-56 lg:py-7">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

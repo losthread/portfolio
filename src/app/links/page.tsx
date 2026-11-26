@@ -1,6 +1,6 @@
 type LinkSection = {
   title: string;
-  links: { title: string; url: string }[];
+  links: { title: string; url: string; sourceName?: string }[];
 };
 
 const linkSections: LinkSection[] = [
@@ -18,6 +18,14 @@ const linkSections: LinkSection[] = [
       {
         title: "Decision models vs LLMs",
         url: "https://neubird.ai/blog/decision-models-vs-llms",
+      },
+      {
+        title: "Formal verification",
+        url: "https://www.anthropic.com/research/formal-verification",
+      },
+      {
+        title: "Attention Is All You Need",
+        url: "https://arxiv.org/pdf/1706.03762",
       },
     ],
   },
@@ -38,14 +46,20 @@ const linkSections: LinkSection[] = [
         url: "https://themodernsoftware.dev/"
       },
       {
-        title: "A guide to chess engines",
-        url: "https://chessprogramming.org/"
+        title: "Backend Engineering from first principles",
+        url: "https://www.youtube.com/watch?v=0Rwb4Xmlcwc&list=PLui3EUkuMTPgZcV0QhQrOcwMPcBCcd_Q1",
+        sourceName: "Sriniously",
       },
     ],
   },
   {
     title: "Miscellaneous",
-    links: [],
+    links: [
+      {
+        title: "A guide to chess engines",
+        url: "https://chessprogramming.org/"
+      },
+    ],
   },
 ] as const;
 
@@ -58,7 +72,7 @@ export default function Links() {
       </h1>
 
       <div>
-        <p className="font-sans dark:font-jetbrains-mono text-left lg:text-left text-sm sm:text-base lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
+        <p className="font-sans text-left lg:text-left text-sm sm:text-base lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
       </div>
 
       <div className="grid gap-8">
@@ -68,16 +82,20 @@ export default function Links() {
               {section.title}
             </h2>
             {section.links.length > 0 ? (
-              <ul className="flex flex-col gap-2 font-sans text-sm sm:text-base leading-relaxed text-black/75 dark:text-white/75">
+              <ul className="links-list flex flex-col gap-0 font-sans text-xs sm:text-sm leading-relaxed text-black/75 dark:text-white/75">
                 {section.links.map((link) => (
                   <li key={link.url} className="page-reveal-link">
                     <a
                       href={link.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="underline underline-offset-4 transition-opacity hover:opacity-70"
+                      className="flex w-full items-center justify-between gap-4 py-1 text-black/75 transition-colors duration-300 ease-in-out dark:text-white/75"
                     >
-                      {link.title}
+                      <span className="underline decoration-[0.5px] decoration-black/30 underline-offset-4 dark:decoration-white/30">{link.title}</span>
+                      <span className="shrink-0 text-right text-xs text-black/45 dark:text-white/45">
+                        {new URL(link.url).hostname.replace(/^www\./, "")}
+                        {link.sourceName && ` · ${link.sourceName}`}
+                      </span>
                     </a>
                   </li>
                 ))}
