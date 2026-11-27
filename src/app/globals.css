@@ -210,7 +210,8 @@
 .page-reveal-ready h3,
 .page-reveal-ready p,
 .page-reveal-ready .page-reveal-card,
-.page-reveal-ready .page-reveal-link {
+.page-reveal-ready .page-reveal-link,
+.page-reveal-ready .page-reveal-image {
   animation: page-reveal-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--reveal-index, 0) * 90ms);
 }
@@ -237,7 +238,8 @@
   .page-reveal-ready h3,
   .page-reveal-ready p,
   .page-reveal-ready .page-reveal-card,
-  .page-reveal-ready .page-reveal-link {
+  .page-reveal-ready .page-reveal-link,
+  .page-reveal-ready .page-reveal-image {
     animation: none;
   }
 }

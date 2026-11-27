@@ -37,8 +37,8 @@ const friendLinks = [
 
 export default function Footer() {
 	return (
-		<footer className="lg:mt-4 flex flex-col justify-center gap-4 max-lg:gap-4 max-lg:py-3">
-			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-x-2">
+		<footer className="page-reveal-card lg:mt-4 flex flex-col justify-center gap-4 pt-6 sm:pt-0 max-lg:gap-4 max-lg:pb-3">
+			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-4 md:grid-cols-[1fr_auto_1fr] md:gap-x-2 md:gap-y-2">
 				<div className="col-start-1 row-start-1 flex items-center gap-4">
 					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl">Friends</span>
 					<div className="flex items-center -space-x-1.5">
@@ -66,19 +66,19 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 flex items-center justify-end gap-0 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:justify-center">
-					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white sm:px-2 sm:text-xs lg:text-sm lg:no-underline">
-						<span className="hidden sm:inline">← </span>prev
+				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 flex items-center justify-end gap-0 md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center">
+					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
+						<span className="hidden md:inline">← </span>prev
 					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white sm:px-2 sm:text-xs lg:text-sm lg:no-underline">
+					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
 						random
 					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white sm:px-2 sm:text-xs lg:text-sm lg:no-underline">
-						next<span className="hidden sm:inline"> →</span>
+					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
+						next<span className="hidden md:inline"> →</span>
 					</a>
 				</nav>
 
-				<nav aria-label="Social links" className="col-span-2 row-start-2 flex items-center justify-center gap-0 sm:col-span-1 sm:col-start-3 sm:row-start-1 sm:justify-end sm:gap-1">
+				<nav aria-label="Social links" className="col-span-2 row-start-2 flex items-center justify-center gap-0 md:col-span-1 md:col-start-3 md:row-start-1 md:justify-end md:gap-1">
 					{socialLinks.map(({ href, label, icon, invertInDark }) => (
 						<a
 							key={label}

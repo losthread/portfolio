@@ -72,7 +72,7 @@ export default function Links() {
       </h1>
 
       <div>
-        <p className="font-sans text-left lg:text-left text-sm sm:text-base lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
+        <p className="font-jetbrains-mono text-left lg:text-left text-sm sm:text-base lg:text-base opacity-75 font-normal text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
       </div>
 
       <div className="grid gap-8">
@@ -82,7 +82,7 @@ export default function Links() {
               {section.title}
             </h2>
             {section.links.length > 0 ? (
-              <ul className="links-list flex flex-col gap-0 font-sans text-xs sm:text-sm leading-relaxed text-black/75 dark:text-white/75">
+              <ul className="links-list flex flex-col gap-0 font-sans text-[15px] sm:text-sm leading-relaxed text-black/75 dark:text-white/75">
                 {section.links.map((link) => (
                   <li key={link.url} className="page-reveal-link">
                     <a
@@ -92,7 +92,7 @@ export default function Links() {
                       className="flex w-full items-center justify-between gap-4 py-1 text-black/75 transition-colors duration-300 ease-in-out dark:text-white/75"
                     >
                       <span className="underline decoration-[0.5px] decoration-black/30 underline-offset-4 dark:decoration-white/30">{link.title}</span>
-                      <span className="shrink-0 text-right text-xs text-black/45 dark:text-white/45">
+                      <span className="hidden shrink-0 text-right text-[15px] text-black/45 sm:block dark:text-white/45">
                         {new URL(link.url).hostname.replace(/^www\./, "")}
                         {link.sourceName && ` · ${link.sourceName}`}
                       </span>

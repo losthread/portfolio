@@ -12,7 +12,7 @@ export default function Home() {
           width={96}
           height={96}
           priority
-          className="size-16 shrink-0 rounded-full object-cover md:size-20 lg:size-24"
+          className="page-reveal-image size-16 shrink-0 rounded-full object-cover md:size-20 lg:size-24"
         />
         <div className="flex min-w-0 flex-col gap-1 sm:gap-2 lg:gap-1">
           <h1 className="font-caveat text-left text-4xl md:text-5xl lg:text-6xl text-black dark:text-white">Parth Naik</h1>

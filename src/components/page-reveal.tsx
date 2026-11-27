@@ -10,7 +10,7 @@ export function PageReveal({ children }: { children: React.ReactNode }) {
     if (!content) return;
 
     const elements = content.querySelectorAll<HTMLElement>(
-      "h1, h2, h3, p, .page-reveal-card, .page-reveal-link",
+      "h1, h2, h3, p, .page-reveal-card, .page-reveal-link, .page-reveal-image",
     );
     elements.forEach((element, index) => {
       element.style.setProperty("--reveal-index", String(index));

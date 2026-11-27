@@ -14,7 +14,7 @@ export default function Research() {
       </h1>
 
       <div>
-        <p className="font-sans text-left text-sm font-medium opacity-75 dark:text-white dark:opacity-100 sm:text-base">
+        <p className="font-jetbrains-mono text-left text-sm font-normal opacity-75 dark:text-white dark:opacity-100 sm:text-base">
           Security Research writeups.
         </p>
       </div>
@@ -25,7 +25,7 @@ export default function Research() {
             <h2 className="font-caveat text-2xl font-semibold tracking-wide sm:text-3xl lg:text-3xl">
               {category}
             </h2>
-            <ul className="links-list flex flex-col gap-0 font-sans text-xs leading-relaxed text-black/75 dark:text-white/75 sm:text-sm">
+            <ul className="links-list flex flex-col gap-0 font-sans text-[15px] leading-relaxed text-black/75 dark:text-white/75 sm:text-sm">
               {researchWriteups
                 .filter((writeup) => writeup.category === category)
                 .map((writeup) => (
@@ -39,7 +39,7 @@ export default function Research() {
                       </span>
                       <time
                         dateTime={writeup.dateTime}
-                        className="shrink-0 text-right text-xs text-black/45 dark:text-white/45"
+                        className="hidden shrink-0 text-right text-[15px] text-black/45 sm:block dark:text-white/45"
                       >
                         {writeup.date}
                       </time>
