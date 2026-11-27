@@ -23,7 +23,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 font-sans text-[17.5px] leading-normal opacity-100 text-black/70 dark:text-white/70 sm:text-base lg:gap-4 lg:text-lg">
+      <div className="mt-2 flex flex-col gap-3 font-sans text-[16.5px] leading-normal opacity-100 text-black/70 dark:text-white/70 sm:mt-0 sm:text-base lg:gap-4 lg:text-lg">
         <p>
           Hi, I&apos;m Parth Naik, a 17-year-old <Link href="/projects" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">software engineer</Link> and <Link href="/research" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">cybersecurity researcher</Link> with a knack for open source software.
           I enjoy building things, especially when they end up being useful.
