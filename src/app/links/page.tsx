@@ -82,7 +82,7 @@ export default function Links() {
               {section.title}
             </h2>
             {section.links.length > 0 ? (
-              <ul className="links-list flex flex-col gap-0 font-sans text-[15px] sm:text-sm leading-relaxed text-black/75 dark:text-white/75">
+              <ul className="links-list flex flex-col gap-0 font-sans text-[15px] sm:text-sm lg:text-[16.5px] leading-relaxed text-black/75 dark:text-white/75">
                 {section.links.map((link) => (
                   <li key={link.url} className="page-reveal-link">
                     <a
@@ -92,7 +92,7 @@ export default function Links() {
                       className="flex w-full items-center justify-between gap-4 py-1 text-black/75 transition-colors duration-300 ease-in-out dark:text-white/75"
                     >
                       <span className="underline decoration-[0.5px] decoration-black/30 underline-offset-4 dark:decoration-white/30">{link.title}</span>
-                      <span className="hidden shrink-0 text-right text-[15px] text-black/45 sm:block dark:text-white/45">
+                      <span className="hidden shrink-0 text-right text-[15px] lg:text-[16.5px] text-black/45 sm:block dark:text-white/45">
                         {new URL(link.url).hostname.replace(/^www\./, "")}
                         {link.sourceName && ` · ${link.sourceName}`}
                       </span>
