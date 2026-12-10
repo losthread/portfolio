@@ -14,7 +14,7 @@ export function ThemeToggle() {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const reduceMotion = useReducedMotion()
 
-  if (!mounted) return <div className="w-9 h-9" />
+  if (!mounted) return <div className="w-9 h-9 lg:w-10 lg:h-10" />
 
   const isDark = theme === "dark"
 
@@ -45,7 +45,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       onClick={handleToggle}
       className="
-        relative w-9 h-9 rounded-full flex items-center justify-center
+        relative w-9 h-9 lg:w-10 lg:h-10 rounded-full flex items-center justify-center
         border border-foreground/5 bg-background
         shadow-[3px_3px_7px_rgba(0,0,0,0.12),-3px_-3px_7px_rgba(255,255,255,0.65)]
         transition-all duration-200 cursor-pointer
@@ -60,6 +60,7 @@ export function ThemeToggle() {
         xmlns="http://www.w3.org/2000/svg"
         width="18"
         height="18"
+        className="lg:size-5"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -88,6 +89,7 @@ export function ThemeToggle() {
         xmlns="http://www.w3.org/2000/svg"
         width="18"
         height="18"
+        className="lg:size-5"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

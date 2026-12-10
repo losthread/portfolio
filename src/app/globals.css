@@ -209,6 +209,7 @@
 .page-reveal-ready h2,
 .page-reveal-ready h3,
 .page-reveal-ready p,
+.page-reveal-ready pre,
 .page-reveal-ready .page-reveal-card,
 .page-reveal-ready .page-reveal-link,
 .page-reveal-ready .page-reveal-image {
@@ -237,6 +238,7 @@
   .page-reveal-ready h2,
   .page-reveal-ready h3,
   .page-reveal-ready p,
+  .page-reveal-ready pre,
   .page-reveal-ready .page-reveal-card,
   .page-reveal-ready .page-reveal-link,
   .page-reveal-ready .page-reveal-image {
@@ -302,8 +304,14 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25em 1rem;
-  font-size: 2rem;
+  font-size: 1.875rem;
   padding-bottom: 0.3em;
+}
+
+@media (min-width: 64rem) {
+  .research-markdown h1 {
+    font-size: 2.25rem;
+  }
 }
 
 .research-markdown h1 time {
@@ -311,6 +319,10 @@
   font-size: 0.75rem;
   font-weight: 400;
   white-space: nowrap;
+}
+
+.research-markdown h1 > span {
+  font-family: var(--font-caveat);
 }
 
 .research-markdown h2 {

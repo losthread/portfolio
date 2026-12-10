@@ -18,13 +18,13 @@ export default function Navbar()
   const pathname = usePathname();
 
   return (
-    <section className="relative flex w-full flex-row items-center justify-between gap-2 py-3 lg:px-2 lg:gap-2 lg:py-3 mb-1">
+    <section className="relative flex w-full flex-row items-center justify-between gap-2 py-3 lg:px-2 lg:gap-2 lg:py-4 mb-3">
       <div className="flex min-w-0 flex-1 items-center justify-start gap-4">
         <Link
           href="/"
           aria-label="Home"
           aria-current={pathname === "/" ? "page" : undefined}
-          className="hidden rounded-md px-1 font-caveat text-2xl font-semibold transition-opacity hover:opacity-70 lg:block lg:text-3xl"
+          className="hidden rounded-md px-1 font-caveat text-2xl font-semibold transition-opacity hover:opacity-70 lg:block lg:text-[34px]"
         >
           losthread
         </Link>
@@ -32,7 +32,7 @@ export default function Navbar()
           <ThemeToggle />
         </div>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 flex-row justify-center gap-4 font-caveat font-semibold text-black/80 dark:text-white/80 lg:flex lg:gap-2 lg:text-2xl">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 flex-row justify-center gap-4 font-caveat font-semibold text-black/80 dark:text-white/80 lg:flex lg:gap-2 lg:text-[26px]">
           {navigationLinks.filter(({ href }) => href !== "/").map(({ href, label }) =>
           {
             const isActive =
@@ -58,6 +58,7 @@ export default function Navbar()
                         preserveAspectRatio="none"
                       >
                         <path
+                          suppressHydrationWarning
                           d="M2 7 C20 5, 28 2, 45 5 S70 9, 98 3"
                           fill="none"
                           stroke="currentColor"

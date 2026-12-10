@@ -23,18 +23,18 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="mt-2 flex flex-col gap-3 font-sans text-[16.5px] leading-normal opacity-100 text-black/70 dark:text-white/70 sm:mt-0 sm:text-base lg:gap-4 lg:text-lg">
+      <div className="mt-2 flex flex-col gap-3 font-sans text-[16.5px] leading-normal opacity-100 text-black/70 dark:text-white/70 sm:mt-0 sm:text-base lg:gap-4 lg:text-[19px]">
         <p>
           Hi, I&apos;m Parth Naik, a 17-year-old <Link href="/projects" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">software engineer</Link> and <Link href="/research" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">cybersecurity researcher</Link> with a knack for open source software.
-          I enjoy building things, especially when they end up being useful.
-          I also spend some of my time solving CTFs and pwn boxes.
+          I enjoy recreational programming - bonus if my work ends up being useful.
+          I also spend some of my time solving CTFs and red teaming labs.
         </p>
 
         <p>
           I mainly work with <span className="text-black dark:text-white">Python, C++, Go, and Typescript</span>.
-          Juggling between Web Apps, low level systems, scripting, databases, reverse engineering and pentesting.
-          Currently working on a harness for black box penetration testing apps.
-          Find me on <a className="underline decoration-black/50 decoration-1 underline-offset-4 text-black dark:text-white dark:decoration-white/30" href="https://github.com/losthread">GitHub</a>!
+          Juggling between Web Apps, low level systems, scripting, infra, reverse engineering and pentesting.
+          Currently working on a harness for black box penetration testing.
+          Most of my work is public on <a className="underline decoration-black/50 decoration-1 underline-offset-4 text-black dark:text-white dark:decoration-white/30" href="https://github.com/losthread">GitHub</a>.
         </p>
 
         <p>

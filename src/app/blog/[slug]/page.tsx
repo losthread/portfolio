@@ -47,7 +47,7 @@ export default async function BlogPost({ params }: BlogPageProps) {
         href="/blog"
         className="w-fit font-sans text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
       >
-        ← Notes
+        ← Blogs
       </Link>
       <h1 className="inline-flex w-fit self-start py-1 font-caveat text-3xl font-semibold tracking-wide underline decoration-dotted decoration-foreground/60 underline-offset-8 dark:text-white lg:py-2 lg:text-4xl">
         Building A Shell

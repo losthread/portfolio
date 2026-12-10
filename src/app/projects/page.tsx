@@ -2,19 +2,18 @@ import { ProjectCard } from "@/components/project-card";
 
 const projects = [
   {
-    title: "Agentic harness for penetration testing",
+    title: "Agentic harness for pentesting",
     description: "A local harness for black-box pentest campaigns. You point it at a target you are allowed to test, give it scope and context, and it keeps testing on its own.",
-    technologies: ["ReactJS", "TailwindCSS", "ShadCN UI", "Python", "FastAPI", "SQLite3", "OpenAI SDK", "MCP", "Docker"],
+    technologies: ["ReactJS", "TailwindCSS", "ShadCN UI", "Python", "FastAPI", "SQLite3", "OpenAI SDK", "Docker"],
     image: "/harness.png",
     lightImage: "/harness-light.png",
   },
   {
-    title: "Spur: A URL shortener",
-    description:
-      "A modern URL shortener built with FastAPI, PostgreSQL, and React. Create short links, track clicks, manage URLs from a dashboard, and analyze usage through interactive charts.",
-    technologies: ["ReactJS", "TailwindCSS", "ShadCN UI", "Python", "FastAPI", "Docker"],
-    github: "https://github.com/losthread/spur",
-    image: "/spur.png",
+    title: "Anti-yapping Discord Bot",
+    description: "A discord bot to call you out for yapping too much, and remind you that you actually have a life outside Discord. Touch grass or get back to work.",
+    technologies: ["Typescript", "DiscordJS"],
+    image: "/yap-police.png",
+    lightImage: "/yap-police-light.png",
   },
   {
     title: "POSIX-Compliant Shell",
@@ -25,20 +24,28 @@ const projects = [
     image: "/psh.png",
   },
   {
+    title: "Distributed Payment System",
+    description:
+    "An event driven, microservices based distributed payment system.",
+    technologies: ["Docker", "Redis", "Kafka", "PostgreSQL", "FastAPI", "Python"],
+    github: "https://github.com/losthread/distributed-payment-system",
+    image: "/mps.png",
+  },
+  {
     title: "OSINT deanonymizer",
     description:
-      "A deterministic CLI OSINT tool to search and identify someone based on their public social profiles and history, given their username.",
+    "A deterministic CLI OSINT tool to search and identify someone based on their public social profiles and history, given their username.",
     technologies: ["Python"],
     github: "https://github.com/losthread/recon",
     image: "/recon.png",
   },
   {
-    title: "Distributed Payment System",
+    title: "Spur: A URL shortener",
     description:
-      "An event driven, microservices based distributed payment system.",
-    technologies: ["Docker", "Redis", "Kafka", "PostgreSQL", "FastAPI", "Python"],
-    github: "https://github.com/losthread/distributed-payment-system",
-    image: "/mps.png",
+      "A modern URL shortener built with FastAPI, PostgreSQL, and React. Create short links, track clicks, manage URLs from a dashboard, and analyze usage through interactive charts.",
+    technologies: ["ReactJS", "TailwindCSS", "ShadCN UI", "Python", "FastAPI", "Docker"],
+    github: "https://github.com/losthread/spur",
+    image: "/spur.png",
   },
 ] as const;
 
@@ -55,7 +62,7 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="grid gap-10 lg:gap-20">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-10">
         {projects.map((project) => (
           <ProjectCard
             key={project.title}

@@ -5,7 +5,6 @@ const socialLinks = [
 	{ href: "https://github.com/losthread", label: "GitHub", icon: "/github.svg", invertInDark: true },
 	{ href: "https://x.com/losthr3ad", label: "Twitter", icon: "/twitter.svg", invertInDark: true },
 	{ href: "mailto:Parthnaik.office@gmail.com", label: "Mail", icon: "/mail.svg", invertInDark: true },
-	{ href: "https://discord.com/users/1187065490867245146", label: "Discord", icon: "/discord.svg", invertInDark: false },
 ];
 
 const friendLinks = [
@@ -37,10 +36,10 @@ const friendLinks = [
 
 export default function Footer() {
 	return (
-		<footer className="page-reveal-card lg:mt-4 flex flex-col justify-center gap-4 pt-6 sm:pt-0 max-lg:gap-4 max-lg:pb-3">
+		<footer className="page-reveal-card md:mt-6 lg:mt-6 flex flex-col justify-center gap-4 pt-6 sm:pt-0 max-lg:gap-4 max-lg:pb-3">
 			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-4 md:grid-cols-[1fr_auto_1fr] md:gap-x-2 md:gap-y-2">
 				<div className="col-start-1 row-start-1 flex items-center gap-4">
-					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl">Friends</span>
+					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl lg:text-[22px]">Friends</span>
 					<div className="flex items-center -space-x-1.5">
 						{friendLinks.map(({ name, username, href, fallback }) => (
 							<a
@@ -51,7 +50,7 @@ export default function Footer() {
 								aria-label={`Visit ${fallback}'s portfolio`}
 								className="group/friend relative z-0 rounded-full hover:z-10 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 							>
-								<Avatar className="size-7 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5 sm:size-8">
+								<Avatar className="size-8 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5 lg:size-9">
 									<AvatarImage
 										src={`https://github.com/${username}.png?size=80`}
 										alt={`${name}'s GitHub avatar`}
@@ -66,19 +65,19 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 flex items-center justify-end gap-0 md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center">
-					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
+				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 hidden items-center justify-end gap-0 self-end sm:flex md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center">
+					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
 						<span className="hidden md:inline">← </span>prev
 					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
+					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
 						random
 					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-xs lg:text-sm lg:no-underline">
+					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
 						next<span className="hidden md:inline"> →</span>
 					</a>
 				</nav>
 
-				<nav aria-label="Social links" className="col-span-2 row-start-2 flex items-center justify-center gap-0 md:col-span-1 md:col-start-3 md:row-start-1 md:justify-end md:gap-1">
+				<nav aria-label="Social links" className="col-start-2 row-start-1 flex items-center justify-end gap-0 sm:col-span-2 sm:col-start-1 sm:row-start-2 sm:justify-center sm:gap-1 md:col-span-1 md:col-start-3 md:row-start-1 md:justify-end md:gap-2">
 					{socialLinks.map(({ href, label, icon, invertInDark }) => (
 						<a
 							key={label}
@@ -91,9 +90,10 @@ export default function Footer() {
 							<Image
 								src={icon}
 								alt=""
+								suppressHydrationWarning
 								width={24}
 								height={24}
-								className={`relative z-10 size-6 object-contain sm:size-8${invertInDark ? " dark:invert" : ""}`}
+								className={`relative z-10 size-7 object-contain sm:size-8 lg:size-9${invertInDark ? " dark:invert" : ""}`}
 							/>
 						</a>
 					))}

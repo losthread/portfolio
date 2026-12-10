@@ -28,6 +28,7 @@ export function HamburgerMenu({ links }: HamburgerMenuProps) {
       >
         <svg
           aria-hidden="true"
+          suppressHydrationWarning
           className="size-6"
           viewBox="0 0 24 24"
           fill="none"

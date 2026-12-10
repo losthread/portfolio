@@ -1,4 +1,4 @@
-# My First Crackme Writeup
+# "My First Crackme" Writeup
 
 > The code snippets below are simplified for clarity it's not the actual pseudo-C shown by the decompiler.
 
@@ -79,4 +79,4 @@ The crackme uses a simple XOR-based password obfuscation technique. By locating 
 Challenge Link: [crackmes.one](https://crackmes.one/crackme/6ac65258cdee6e086a17364d)  
 My Rating: 6/6
 
-It was my first 'TRUE' R.E challenge, took around 3 hours and an existential crisis to solve.
+It was my first 'TRUE' R.E challenge which took around 3 hours.

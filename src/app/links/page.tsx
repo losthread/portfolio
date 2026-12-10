@@ -72,7 +72,7 @@ export default function Links() {
       </h1>
 
       <div>
-        <p className="font-jetbrains-mono text-left lg:text-left text-sm sm:text-base lg:text-base opacity-75 font-normal text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
+        <p className="font-jetbrains-mono text-left lg:text-left text-sm sm:text-base lg:text-lg opacity-75 font-normal text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
       </div>
 
       <div className="grid gap-8">

@@ -9,9 +9,12 @@ type ProjectCardProps = {
   lightImage?: string;
 };
 
-const technologyIcons: Record<string, { logo: string; invertInDark: boolean }> = {
+const technologyIcons: Record<string, { logo: string; invertInDark: boolean; source?: "simple-icons" }> = {
   ReactJS: { logo: "react/react-original.svg", invertInDark: false },
   TailwindCSS: { logo: "tailwindcss/tailwindcss-original.svg", invertInDark: false },
+  Typescript: { logo: "typescript/typescript-original.svg", invertInDark: false },
+  DiscordJS: { logo: "discordjs/discordjs-original.svg", invertInDark: false },
+  "ShadCN UI": { logo: "shadcnui", invertInDark: true, source: "simple-icons" },
   Python: { logo: "python/python-original.svg", invertInDark: false },
   FastAPI: { logo: "fastapi/fastapi-original.svg", invertInDark: false },
   Docker: { logo: "docker/docker-original.svg", invertInDark: false },
@@ -80,8 +83,8 @@ export function ProjectCard({
       )}
 
       <div className="flex flex-col gap-4 lg:gap-3 p-5 lg:p-6 pt-1">
-        <div className="flex items-start justify-between gap-2 lg:gap-4">
-          <h2 className="min-w-0 wrap-break-words font-caveat text-2xl lg:text-4xl font-semibold leading-none">
+        <div className="flex items-center justify-between gap-2 lg:gap-4">
+          <h2 className="min-w-0 wrap-break-words font-caveat text-2xl lg:text-3xl font-semibold leading-none">
             {title}
           </h2>
 
@@ -118,7 +121,11 @@ export function ProjectCard({
               >
                 {technologyIcons[technology] && (
                   <Image
-                    src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technologyIcons[technology].logo}`}
+                    src={
+                      technologyIcons[technology].source === "simple-icons"
+                        ? `https://cdn.simpleicons.org/${technologyIcons[technology].logo}`
+                        : `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technologyIcons[technology].logo}`
+                    }
                     alt=""
                     width={20}
                     height={20}
