@@ -9,10 +9,29 @@ const projects = [
     lightImage: "/harness-light.png",
   },
   {
+    title: "Classical Chess Engine",
+    description: "A fast, classical chess engine around 1000-1200 elo in Go, generates pseudo-legal moves for all pieces, filters them into legal moves, and also handles special moves including castling, en passant, and promotions",
+    technologies: ["Go", "Typescript", "TailwindCSS", "NextJS", "Docker"],
+    image: "/vanguard.png",
+    github: "https://github.com/losthread/vanguard",
+    liveUrl: "https://losthread.github.io/vanguard/",
+    lightImage: "/vanguard-light.png",
+  },
+  {
+    title: "CHIP-8 Emulator",
+    description: "A CHIP-8 Emulator written in c++ with all 35 opcodes and SDL3 for graphics. Keyboard input and sound supported.",
+    technologies: ["C++"],
+    github: "https://github.com/losthread/chip8-emulator",
+    image: "/chip8.png",
+  },
+  {
     title: "Anti-yapping Discord Bot",
     description: "A discord bot to call you out for yapping too much, and remind you that you actually have a life outside Discord. Touch grass or get back to work.",
     technologies: ["Typescript", "DiscordJS"],
     image: "/yap-police.png",
+    github: "https://github.com/losthread/anti-yapping-bot",
+    liveUrl: "https://discord.com/oauth2/authorize?client_id=1578398109548023898",
+    liveLabel: "Install",
     lightImage: "/yap-police-light.png",
   },
   {
@@ -70,6 +89,8 @@ export default function Projects() {
             description={project.description}
             technologies={project.technologies}
             github={"github" in project ? project.github : undefined}
+            liveUrl={"liveUrl" in project ? project.liveUrl : undefined}
+            liveLabel={"liveLabel" in project ? project.liveLabel : undefined}
             image={project.image}
             lightImage={"lightImage" in project ? project.lightImage : undefined}
           />

@@ -1,10 +1,13 @@
 import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 
 type ProjectCardProps = {
   title: string;
   description: string;
   technologies: readonly string[];
   github?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   image: string;
   lightImage?: string;
 };
@@ -20,6 +23,9 @@ const technologyIcons: Record<string, { logo: string; invertInDark: boolean; sou
   Docker: { logo: "docker/docker-original.svg", invertInDark: false },
   Bash: { logo: "bash/bash-original.svg", invertInDark: true },
   C: { logo: "c/c-original.svg", invertInDark: false },
+  "C++": { logo: "cplusplus/cplusplus-original.svg", invertInDark: false },
+  Go: { logo: "go/go-original.svg", invertInDark: false },
+  NextJS: { logo: "nextjs/nextjs-original.svg", invertInDark: true },
   Redis: { logo: "redis/redis-original.svg", invertInDark: false },
   Kafka: { logo: "apachekafka/apachekafka-original.svg", invertInDark: true },
   PostgreSQL: { logo: "postgresql/postgresql-original.svg", invertInDark: false },
@@ -31,6 +37,8 @@ export function ProjectCard({
   description,
   technologies,
   github,
+  liveUrl,
+  liveLabel = "Live",
   image,
   lightImage,
 }: ProjectCardProps) {
@@ -88,24 +96,37 @@ export function ProjectCard({
             {title}
           </h2>
 
-          {/* Only render the GitHub icon button if github is provided */}
-          {github && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${title} on GitHub`}
-              className="group shrink-0 rounded-lg lg:p-2 transition10"
-            >
-              <Image
-                src="/github.svg"
-                alt=""
-                width={24}
-                height={24}
-                className="size-7 object-contain dark:invert"
-              />
-            </a>
-          )}
+          <div className="flex shrink-0 items-center gap-2">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${title} ${liveLabel === "Live" ? "live link" : liveLabel}`}
+                title={liveLabel}
+                className="group rounded-lg lg:p-2 transition10"
+              >
+                <ExternalLink size={28} aria-hidden="true" />
+              </a>
+            )}
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${title} on GitHub`}
+                className="group rounded-lg lg:p-2 transition10"
+              >
+                <Image
+                  src="/github.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="size-7 object-contain dark:invert"
+                />
+              </a>
+            )}
+          </div>
         </div>
 
         <p className="font-sans text-sm sm:text-base leading-relaxed opacity-80">
