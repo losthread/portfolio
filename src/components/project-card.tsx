@@ -106,7 +106,11 @@ export function ProjectCard({
                 title={liveLabel}
                 className="group rounded-lg lg:p-2 transition10"
               >
-                <ExternalLink size={28} aria-hidden="true" />
+                <ExternalLink
+                  size={28}
+                  aria-hidden="true"
+                  className="size-6 md:size-7"
+                />
               </a>
             )}
             {github && (
@@ -122,7 +126,7 @@ export function ProjectCard({
                   alt=""
                   width={24}
                   height={24}
-                  className="size-7 object-contain dark:invert"
+                  className="size-6 object-contain dark:invert md:size-7"
                 />
               </a>
             )}
