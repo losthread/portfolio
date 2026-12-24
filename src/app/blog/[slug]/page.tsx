@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/blog";
+import { HoverPreviewLink } from "@/components/hover-preview-link";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,16 +22,25 @@ function Citation({ number }: { number: number }) {
     7: "https://man7.org/linux/man-pages/man2/wait.2.html",
     8: "https://github.com/losthread/psh",
   };
+  const titles: Record<number, string> = {
+    1: "Stephen Brennan: Write a Shell in C",
+    2: "Lexical analysis",
+    3: "Parsing",
+    4: "System call",
+    5: "fork(2)",
+    6: "exec(3)",
+    7: "wait(2)",
+    8: "psh on GitHub",
+  };
 
   return (
-    <a
+    <HoverPreviewLink
       href={citations[number]}
-      target="_blank"
-      rel="noreferrer"
+      title={titles[number]}
       className="font-medium text-black underline underline-offset-2 dark:text-white"
     >
       [{number}]
-    </a>
+    </HoverPreviewLink>
   );
 }
 
@@ -52,7 +62,7 @@ export default async function BlogPost({ params }: BlogPageProps) {
       <h1 className="inline-flex w-fit self-start py-1 font-caveat text-3xl font-semibold tracking-wide underline decoration-dotted decoration-foreground/60 underline-offset-8 dark:text-white lg:py-2 lg:text-4xl">
         Building A Shell
       </h1>
-      <div className="flex flex-col gap-4 font-sans text-base lg:text-lg leading-relaxed dark:leading-normal text-black/70 dark:text-white/70 lg:text-md">
+      <div className="flex flex-col gap-4 font-sans text-[15px] leading-relaxed dark:leading-normal text-black/70 dark:text-white/70 lg:text-base">
         <p>My first &quot;real&quot; and systems-level project</p>
         <p>
           It was quite a big leap from my previous endeavors. So far, I only had dead-simple static frontend pages, some CLI tools in Python, and a bunch of Linux commands under my belt.
@@ -100,14 +110,14 @@ export default async function BlogPost({ params }: BlogPageProps) {
         <div>
           <p className="font-medium text-black dark:text-white">Citations:</p>
           <ol className="list-inside list-decimal">
-            <li><a href="https://brennan.io/2015/01/16/write-a-shell-in-c/" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">Stephen Brennan: Write a Shell in C</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Lexical_analysis" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">Lexical analysis</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/Parsing" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">Parsing</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/System_call" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">System call</a></li>
-            <li><a href="https://man7.org/linux/man-pages/man2/fork.2.html" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">fork(2)</a></li>
-            <li><a href="https://man7.org/linux/man-pages/man3/exec.3.html" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">exec(3)</a></li>
-            <li><a href="https://man7.org/linux/man-pages/man2/wait.2.html" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">wait(2)</a></li>
-            <li><a href="https://github.com/losthread/psh" target="_blank" rel="noreferrer" className="font-medium text-black underline dark:text-white">psh on GitHub</a></li>
+            <li><HoverPreviewLink href="https://brennan.io/2015/01/16/write-a-shell-in-c/" title="Stephen Brennan: Write a Shell in C" className="font-medium text-black underline dark:text-white">Stephen Brennan: Write a Shell in C</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://en.wikipedia.org/wiki/Lexical_analysis" title="Lexical analysis" className="font-medium text-black underline dark:text-white">Lexical analysis</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://en.wikipedia.org/wiki/Parsing" title="Parsing" className="font-medium text-black underline dark:text-white">Parsing</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://en.wikipedia.org/wiki/System_call" title="System call" className="font-medium text-black underline dark:text-white">System call</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://man7.org/linux/man-pages/man2/fork.2.html" title="fork(2)" className="font-medium text-black underline dark:text-white">fork(2)</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://man7.org/linux/man-pages/man3/exec.3.html" title="exec(3)" className="font-medium text-black underline dark:text-white">exec(3)</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://man7.org/linux/man-pages/man2/wait.2.html" title="wait(2)" className="font-medium text-black underline dark:text-white">wait(2)</HoverPreviewLink></li>
+            <li><HoverPreviewLink href="https://github.com/losthread/psh" title="psh on GitHub" className="font-medium text-black underline dark:text-white">psh on GitHub</HoverPreviewLink></li>
           </ol>
         </div>
       </div>

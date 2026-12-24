@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar";
 import { PaintStrokes } from "@/components/paint-strokes";
+import { DarkModeSnowfall } from "@/components/snowfall-background";
 import Footer from "@/components/footer";
 import { PageReveal } from "@/components/page-reveal";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, inter.variable, jetBrainsMono.variable, headingFont.variable)}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col gap-3 px-4 py-3 relative sm:px-18 md:px-18 md:text-[17px] lg:gap-5 lg:px-56 lg:py-7">
+      <body className="min-h-full flex flex-col gap-3 px-4 py-3 relative sm:px-18 md:px-18 md:text-[17px] lg:gap-5 lg:px-6 lg:py-7">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -45,10 +46,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           disableTransitionOnChange
         >
           <PaintStrokes />
-          <main className="flex flex-1 flex-col gap-2 px-2 sm:px-5 md:px-6 lg:gap-5 lg:px-2">
+          <DarkModeSnowfall />
+          <main className="mx-auto flex w-full flex-1 flex-col gap-2 px-2 sm:px-5 md:px-6 lg:max-w-[672px] lg:gap-5 lg:px-2">
             <Navbar />
             <PageReveal>{children}</PageReveal>
-            <Footer />
+            <PageReveal triggerOnView>
+              <Footer />
+            </PageReveal>
           </main>
         </ThemeProvider>
       </body>

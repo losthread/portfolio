@@ -21,7 +21,7 @@ export default function NotFound() {
         <h2 className="text-2xl font-caveat opacity-90">
           Oops! This thread leads nowhere...
         </h2>
-        <p className="text-sm opacity-70 max-w-sm">
+        <p className="max-w-sm text-[15px] opacity-70 lg:text-base">
           This Kitty searched high and low, but couldn&apos;t find the page you were looking for.
         </p>
       </div>

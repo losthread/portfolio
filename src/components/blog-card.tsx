@@ -49,7 +49,7 @@ export function BlogCard({ title, preview, slug, date }: BlogCardProps) {
         <h2 className="font-caveat text-2xl sm:text-3xl font-semibold leading-none decoration-foreground/50 underline-offset-4 transition-[text-decoration-color] group-hover:underline dark:text-white lg:text-4xl">
           {title}
         </h2>
-        <p className="font-sans text-sm sm:text-base leading-relaxed opacity-80 dark:text-white/70 dark:opacity-100">
+        <p className="font-sans text-[15px] lg:text-base leading-relaxed opacity-80 dark:text-white/70 dark:opacity-100">
           {preview.split(/\s+/).slice(0, 6).join(" ")}
         </p>
       </article>

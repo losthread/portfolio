@@ -1,4 +1,4 @@
-# "My Second Crackme" — Writeup
+# "My Second Crackme" - Writeup
 
 **Challenge:** TrynaToBe6for6Def's "My Second Crackme"
 **Platform:** Windows (PE32+, x86-64) · **Language:** C/C++ · **Points:** 200
@@ -37,10 +37,10 @@ Solving the chain gives `Xor_N0t_3nough`.
 
 ## Tools
 
-- `file`, `strings` — quick recon
-- `pefile` / any PE parser — sections & imports
-- `capstone` — disassembly
-- Python — re-implement / emulate the check and solve
+- `file`, `strings` - quick recon
+- `pefile` / any PE parser - sections & imports
+- `capstone` - disassembly
+- Python - re-implement / emulate the check and solve
 
 No debugger or Windows VM was required. (See the last section for how to run
 this on Apple Silicon without Windows.)
@@ -54,7 +54,7 @@ $ file My_Second_Crackme.exe
 My_Second_Crackme.exe: PE32+ executable (console) x86-64, for MS Windows
 ```
 
-Not packed — strings are in the clear:
+Not packed - strings are in the clear:
 
 ```bash
 $ strings -a -n 4 My_Second_Crackme.exe | grep -iE 'password|flag|today|yea'
@@ -114,7 +114,7 @@ At `0x1400014ae`: `mov edi, [rip+0x2b4c]` → reads `0x140004000`.
 
 `.data` at `0x140004000` contains `37 13 00 00` = **`0x1337` (4919)**.
 
-This is a fixed constant — there is no time/argv/random seeding. Every
+This is a fixed constant - there is no time/argv/random seeding. Every
 "magic number" in the checker is derived from `0x1337`.
 
 ### Length gate
@@ -200,7 +200,7 @@ These pin `i0` and the differences between bytes `i1..i6`.
 
 ---
 
-## 6. The "SSE" block (the scary part)
+## 6. SSE-based validation
 
 From `0x1400014c6` to `0x140001610` there is a large chunk of SSE code:
 `imul`-derived constants, `punpck*`, `psrld`, `packuswb`, `pshuf*`, `pandn`,
@@ -215,11 +215,11 @@ From `0x1400014c6` to `0x140001610` there is a large chunk of SSE code:
 
 In the decompiler this shows up as a nest of `CONCAT16(...)`, `CONCAT14(...)`,
 `SUB15xx(...)`, and `(0<s)*(s<0x100)*x - (0xff<s)` expressions. Those are **not
-extra math** — they are Ghidra's rendering of:
+extra math** - they are Ghidra's rendering of:
 
-- `CONCATxx` — glue bytes into one 64-bit integer for the single `cmp`;
-- `packuswb` / `(0<s)*(s<0x100)*...` — 16-bit → 8-bit *saturating pack*;
-- `pshuf*` / `punpck*` — **byte shuffles**.
+- `CONCATxx` - glue bytes into one 64-bit integer for the single `cmp`;
+- `packuswb` / `(0<s)*(s<0x100)*...` - 16-bit → 8-bit *saturating pack*;
+- `pshuf*` / `punpck*` - **byte shuffles**.
 
 Because every involved value is `< 0x100`, saturation is a no-op and the whole
 block reduces to a **byte permutation plus XOR**. The instruction chain
@@ -275,25 +275,6 @@ Password: **`Xor_N0t_3nough`**
 
 Flag: **`CMO{Xor_N0t_3nough}`**
 
-### One-liner (z3)
-
-If you don't want to chain it by hand:
-
-```python
-from z3 import *
-i = [BitVec(f'i{k}', 8) for k in range(14)]
-s = Solver()
-s.add(i[0] == 0x58)
-for a, b, c in [(0,1,0x37),(1,2,0x1d),(2,3,0x2d),(3,4,0x11),(4,5,0x7e),
-                (5,6,0x44),(6,7,0x2b),(7,8,0x6c),(8,9,0x5d),(9,10,0x01),
-                (10,11,0x1a),(11,12,0x12),(12,13,0x0f)]:
-    s.add(i[a] ^ i[b] == c)
-s.check()
-m = s.model()
-print(bytes(m[x].as_long() for x in i))
-# b'Xor_N0t_3nough'
-```
-
 ---
 
 ## 8. Verifying
@@ -309,57 +290,3 @@ Flag : CMO{Xor_N0t_3nough}
 `Not today...` on anything else, or on a length ≠ 14.
 
 ---
-
-## 9. Running/debugging on Apple Silicon (no Windows)
-
-The file is a Windows x86-64 PE, but the check is pure CPU + a few CRT calls,
-so you can solve it without Windows by **emulating the CPU**:
-
-- **Unicorn** — map `.text/.rdata/.data` at `0x140000000`, set
-  `RIP = 0x1400014ae`, point `RSI`/`RBP` at a scratch buffer, write the
-  14 candidate bytes at `[RBP-0x40]`, hook the `strlen` call at `0x1400014b7`
-  to return `14`, then run to `0x1400016c2` (success) vs `0x1400016e0` (fail).
-- **angr** — symbolic execution; hook the CRT imports and explore to the
-  success address.
-- **Ghidra** — its P-Code emulator (pure Java, host-arch independent) can step
-  the same function; stub the same `strlen` call.
-- **Wine** — to simply *run* it on ARM Linux, use `box64`/Hangover/FEX + Wine;
-  `winedbg` works but is rough.
-
-> WinDbg / x64dbg are Windows-only and do not run on Kali ARM. Use CPU
-> emulation instead, or a fully-emulated x86-64 Windows VM.
-
----
-
-## Appendix — core disassembly
-
-```
-; seed
-0x1400014ae  mov  edi, [rip+0x2b4c]      ; edi = 0x1337
-0x1400014b4  mov  rcx, rsi
-0x1400014b7  call strlen
-0x1400014bc  cmp  rax, 0xE
-0x1400014c0  jne  fail
-
-; ... seed-derived constants ...
-0x1400015fe  movq rax, xmm3
-0x140001603  movabs rcx, 0x56252cab5d734876
-0x14000160d  cmp  rax, rcx
-0x140001610  jne  fail
-0x140001616  movzx ecx, byte [rbp-0x3b]  ; i5
-0x14000161a  movzx eax, byte [rbp-0x3c]  ; i4
-0x14000161e  imul edx, edi, 0xD3DC57F9
-0x140001624  add  edx, 0xC21F1C8A
-0x14000162a  shr  edx, 0x10
-0x14000162d  mov  r8d, ecx
-0x140001630  xor  r8b, al
-0x140001633  xor  r8b, dl
-0x140001636  cmp  r8b, 0x83
-...
-0x1400016c2  lea  rcx, "Yeaaaaa!!! Discord : imrate"
-0x1400016c9  call puts
-0x1400016ce  lea  rcx, "Flag : CMO{%s}\n"
-0x1400016d5  lea  rdx, [rbp-0x40]
-0x1400016d9  call printf
-0x1400016e0  lea  rcx, "Not today..."
-```

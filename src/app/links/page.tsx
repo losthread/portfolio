@@ -1,3 +1,5 @@
+import { HoverPreviewLink } from "@/components/hover-preview-link";
+
 type LinkSection = {
   title: string;
   links: { title: string; url: string; sourceName?: string }[];
@@ -66,13 +68,13 @@ const linkSections: LinkSection[] = [
 export default function Links() {
   return (
     <section className="flex flex-col gap-8 lg:pl-3">
-      <h1 className="group relative inline-flex w-fit self-start px-3 py-1 lg:px-4 lg:py-2 -rotate-1 font-caveat text-4xl lg:text-5xl font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0 dark:text-white">
+      <h1 className="group relative inline-flex w-fit self-start px-3 py-1 sm:py-0.5 lg:px-4 lg:py-1.5 -rotate-1 font-caveat text-[32px] leading-[1.1] lg:text-[42px] font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0 dark:text-white">
         <span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
         <span className="relative z-10">Links</span>
       </h1>
 
       <div>
-        <p className="font-jetbrains-mono text-left lg:text-left text-sm sm:text-base lg:text-lg opacity-75 font-normal text-black dark:text-white dark:opacity-100">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
+        <p className="font-jetbrains-mono text-left text-sm opacity-75 font-normal text-black dark:text-white dark:opacity-100 sm:text-[15px] lg:text-base">A curated knowledge base of techinal writeups, blogs, articles and other intriguing stuff that I found in some corner of the Internet.</p>
       </div>
 
       <div className="grid gap-8">
@@ -82,26 +84,26 @@ export default function Links() {
               {section.title}
             </h2>
             {section.links.length > 0 ? (
-              <ul className="links-list flex flex-col gap-0 font-sans text-[15px] sm:text-sm lg:text-[16.5px] leading-relaxed text-black/75 dark:text-white/75">
+              <ul className="links-list flex flex-col gap-0 font-sans text-[15px] leading-relaxed text-black/75 dark:text-white/75 lg:text-base">
                 {section.links.map((link) => (
                   <li key={link.url} className="page-reveal-link">
-                    <a
+                    <HoverPreviewLink
                       href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
+                      title={link.title}
                       className="flex w-full items-center justify-between gap-4 py-1 text-black/75 transition-colors duration-300 ease-in-out dark:text-white/75"
+                      wrapClassName="block w-full"
                     >
                       <span className="underline decoration-[0.5px] decoration-black/30 underline-offset-4 dark:decoration-white/30">{link.title}</span>
-                      <span className="hidden shrink-0 text-right text-[15px] lg:text-[16.5px] text-black/45 sm:block dark:text-white/45">
+                      <span className="hidden shrink-0 text-right text-[15px] text-black/45 sm:block dark:text-white/45 lg:text-base">
                         {new URL(link.url).hostname.replace(/^www\./, "")}
                         {link.sourceName && ` · ${link.sourceName}`}
                       </span>
-                    </a>
+                    </HoverPreviewLink>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="font-sans text-sm sm:text-base text-black/45 dark:text-white/45">
+              <p className="font-sans text-[15px] text-black/45 dark:text-white/45 lg:text-base">
                 Nothing here yet.
               </p>
             )}

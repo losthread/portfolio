@@ -49,24 +49,6 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-  @keyframes marquee {
-  from {
-    transform: translateX(0);
-    }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-    }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
-    }
-  }
   --shadow-raised: var(--shadow-raised)
 }
 
@@ -217,6 +199,22 @@
   animation-delay: calc(var(--reveal-index, 0) * 90ms);
 }
 
+.page-reveal-ready .home-name-character {
+  animation: home-name-character-in 600ms ease-out both;
+}
+
+@keyframes home-name-character-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
 .page-reveal-ready .not-found-page :is(h1, h2, h3, p) {
   animation: none;
 }
@@ -243,6 +241,12 @@
   .page-reveal-ready .page-reveal-link,
   .page-reveal-ready .page-reveal-image {
     animation: none;
+  }
+
+  .home-name-character {
+    animation: none;
+    opacity: 1;
+    filter: none;
   }
 }
 
@@ -289,6 +293,10 @@
   margin-top: 0;
 }
 
+.research-markdown {
+  font-size: 15px;
+}
+
 .research-markdown h1,
 .research-markdown h2,
 .research-markdown h3 {
@@ -309,6 +317,10 @@
 }
 
 @media (min-width: 64rem) {
+  .research-markdown {
+    font-size: 16px;
+  }
+
   .research-markdown h1 {
     font-size: 2.25rem;
   }
@@ -457,4 +469,10 @@
 
 .dark .links-list a:is(:hover, :focus-visible) > span {
   color: #fff;
+}
+
+@media (max-width: 39.999rem) {
+  main > .page-reveal :is(p, li) {
+    line-height: 1.6;
+  }
 }

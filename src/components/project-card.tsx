@@ -133,7 +133,7 @@ export function ProjectCard({
           </div>
         </div>
 
-        <p className="font-sans text-sm sm:text-base leading-relaxed opacity-80">
+        <p className="font-sans text-[15px] lg:text-base leading-relaxed opacity-80">
           {description}
         </p>
 

@@ -1,11 +1,5 @@
-import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-
-const socialLinks = [
-	{ href: "https://github.com/losthread", label: "GitHub", icon: "/github.svg", invertInDark: true },
-	{ href: "https://x.com/losthr3ad", label: "Twitter", icon: "/twitter.svg", invertInDark: true },
-	{ href: "mailto:Parthnaik.office@gmail.com", label: "Mail", icon: "/mail.svg", invertInDark: true },
-];
+import CoffeeIcon from "@/components/coffee-icon";
 
 const friendLinks = [
 	{
@@ -83,8 +77,8 @@ const friendLinks = [
 export default function Footer() {
 	return (
 		<footer className="page-reveal-card md:mt-6 lg:mt-6 flex flex-col justify-center gap-4 pt-6 sm:pt-0 max-lg:gap-4 max-lg:pb-3">
-			<section className="grid w-full grid-cols-[1fr_auto] items-center gap-x-0 gap-y-6 md:grid-cols-[1fr_auto_1fr] md:gap-x-2 md:gap-y-4">
-				<div className="col-start-1 row-start-1 flex items-center gap-4">
+			<section className="flex w-full flex-col items-start justify-between gap-x-4 gap-y-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-y-3">
+				<div className="flex w-full items-center gap-4 sm:w-auto">
 					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl lg:text-[22px]">Friends</span>
 					<div className="flex items-center -space-x-1.5">
 						{friendLinks.map(({ id, name, username, avatarSrc, href, fallback }) => (
@@ -96,7 +90,7 @@ export default function Footer() {
 								aria-label={`Visit ${fallback}'s portfolio`}
 								className="group/friend relative z-0 rounded-full hover:z-10 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 							>
-								<Avatar className="size-8 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5 lg:size-9">
+								<Avatar className="size-7 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5">
 									<AvatarImage
 										src={avatarSrc ?? `https://github.com/${username ?? id}.png?size=80`}
 										alt={`${name}'s avatar`}
@@ -109,30 +103,31 @@ export default function Footer() {
 							</a>
 						))}
 					</div>
+					<CoffeeIcon />
 				</div>
-
-				<nav aria-label="Social links" className="col-span-2 col-start-1 row-start-2 flex items-center justify-center gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:justify-end sm:gap-1 md:col-start-3 md:row-start-1 md:justify-end md:gap-2">
-					{socialLinks.map(({ href, label, icon, invertInDark }) => (
-						<a
-							key={label}
-							href={href}
-							target={href.startsWith("mailto:") ? undefined : "_blank"}
-							rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
-							aria-label={label}
-							className="group/social relative inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-auto sm:rounded-full sm:p-1.5 sm:font-sans sm:text-inherit sm:no-underline sm:before:absolute sm:before:-inset-0.5 sm:before:rounded-full sm:before:transition-colors sm:before:content-[''] sm:hover:before:bg-black/10 sm:dark:hover:before:bg-white/10"
+				<div className="order-first ml-0 flex shrink-0 items-center gap-4 text-black/55 dark:text-white/55 sm:order-none sm:ml-auto">
+					<span className="relative inline-block -rotate-2 font-caveat text-xl font-semibold leading-none tracking-wide sm:text-2xl">
+						losthread
+						<svg
+							aria-hidden="true"
+							className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full overflow-visible"
+							viewBox="0 0 120 12"
+							preserveAspectRatio="none"
 						>
-							<span className="sm:hidden">{label}</span>
-							<Image
-								src={icon}
-								alt=""
-								suppressHydrationWarning
-								width={24}
-								height={24}
-								className={`relative z-10 hidden size-7 object-contain opacity-60 transition-opacity duration-200 group-hover/social:opacity-100 group-focus-visible/social:opacity-100 sm:block sm:size-8 lg:size-9${invertInDark ? " dark:invert" : ""}`}
+							<path
+								d="M2 8 C18 7, 28 1, 43 4 S72 10, 91 5 S108 2, 118 3"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="1.2"
+								strokeLinecap="round"
 							/>
-						</a>
-					))}
-				</nav>
+						</svg>
+					</span>
+					<span className="font-jetbrains-mono text-[13px] sm:text-xs">
+						<span className="-mr-px inline-flex size-[1em] items-center justify-center align-middle font-sans text-[14px] leading-none">©</span>{" "}
+						2027<span className="-ml-px sm:ml-0"> Parth Naik</span>
+					</span>
+				</div>
 			</section>
 		</footer>
 	);
