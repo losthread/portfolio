@@ -32,7 +32,7 @@ const techStack = [
 
 export default function TechStackMarquee() {
   return (
-    <div className="mt-2 h-20 w-full min-w-0 overflow-hidden rounded-xl md:mb-2 lg:mb-0 lg:h-22">
+    <div className="relative z-10 mt-2 h-20 w-full min-w-0 overflow-hidden rounded-xl bg-background md:mb-2 lg:mb-0 lg:h-22">
       <Marquee
         pauseOnHover
         repeat={2}
