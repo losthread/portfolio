@@ -57,6 +57,13 @@ const friendLinks = [
 		href: "https://chish.dev/",
 		fallback: "Chish",
 	},
+	{
+		id: "meharwanfr",
+		name: "Mehar",
+		username: "meharwanfr",
+		href: "https://mehar.tech/",
+		fallback: "Mehar",
+	},
 ];
 
 export default function Footer() {
