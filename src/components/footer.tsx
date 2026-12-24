@@ -111,18 +111,6 @@ export default function Footer() {
 					</div>
 				</div>
 
-				<nav aria-label="Footer navigation" className="col-start-2 row-start-1 hidden items-center justify-end gap-0 self-end sm:flex md:col-span-1 md:col-start-2 md:row-start-1 md:justify-center">
-					<a href="https://larpring.com/api/prev?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
-						<span className="hidden md:inline">← </span>prev
-					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
-						random
-					</a>
-					<a href="https://larpring.com/api/random?from=losthread" className="inline-flex items-center justify-center rounded-lg px-1.5 py-2 font-jetbrains-mono text-[14px] text-muted-foreground underline transition-colors duration-300 ease-in-out hover:text-black dark:hover:text-white md:px-2 md:text-[13px] lg:text-base lg:no-underline">
-						next<span className="hidden md:inline"> →</span>
-					</a>
-				</nav>
-
 				<nav aria-label="Social links" className="col-span-2 col-start-1 row-start-2 flex items-center justify-center gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:justify-end sm:gap-1 md:col-start-3 md:row-start-1 md:justify-end md:gap-2">
 					{socialLinks.map(({ href, label, icon, invertInDark }) => (
 						<a
