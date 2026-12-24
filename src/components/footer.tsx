@@ -64,6 +64,20 @@ const friendLinks = [
 		href: "https://mehar.tech/",
 		fallback: "Mehar",
 	},
+	{
+		id: "quantinium3",
+		name: "Quantinium",
+		username: "quantinium3",
+		href: "https://quantinium.dev/",
+		fallback: "Quantinium",
+	},
+	{
+		id: "0xn1nja",
+		name: "Abhimanyu",
+		username: "0xN1nja",
+		href: "https://www.0xn1nja.dev/",
+		fallback: "0xN1nja",
+	},
 ];
 
 export default function Footer() {
