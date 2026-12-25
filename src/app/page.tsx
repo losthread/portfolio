@@ -86,7 +86,7 @@ export default function Home() {
                   alt=""
                   width={24}
                   height={24}
-                  className="size-6 opacity-60 transition-opacity duration-150 group-hover/profile-icon:opacity-100 group-focus-visible/profile-icon:opacity-100 dark:invert"
+                  className="size-6 opacity-100 transition-opacity duration-150 group-hover/profile-icon:opacity-70 group-focus-visible/profile-icon:opacity-70 dark:opacity-60 dark:group-hover/profile-icon:opacity-100 dark:group-focus-visible/profile-icon:opacity-100 dark:invert"
                 />
               )}
               {(label === "Resume" || label === "Mail") && label}

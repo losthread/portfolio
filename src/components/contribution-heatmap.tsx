@@ -398,7 +398,7 @@ export default function ContributionHeatmapSection() {
   return (
     <div className="mt-2 flex w-full max-w-full flex-col gap-4">
       <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-jetbrains-mono text-[13px] text-muted-foreground sm:text-[15px]">
-        <span className="text-xs sm:text-[15px]">
+        <span className="text-xs text-black/70 sm:text-[15px] dark:text-white/70">
           <span className="font-semibold text-foreground tabular-nums">
             {number.format(contributionData.total.lastYear)}
           </span>{" "}
@@ -408,7 +408,7 @@ export default function ContributionHeatmapSection() {
           href="https://github.com/losthread"
           target="_blank"
           rel="noreferrer"
-          className="ml-auto rounded-sm font-medium text-xs text-black underline decoration-foreground/25 underline-offset-2 outline-hidden transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-foreground dark:text-white sm:text-[15px]"
+          className="ml-auto rounded-sm font-medium text-xs text-foreground underline decoration-foreground/25 underline-offset-2 outline-hidden transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-foreground sm:text-[15px]"
         >
           @losthread
         </a>

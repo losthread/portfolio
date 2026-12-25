@@ -106,7 +106,7 @@ export default function Footer() {
 					<CoffeeIcon />
 				</div>
 				<div className="order-first ml-0 flex shrink-0 items-center gap-4 text-black/55 dark:text-white/55 sm:order-none sm:ml-auto">
-					<span className="relative inline-block -rotate-2 font-caveat text-xl font-semibold leading-none tracking-wide sm:text-2xl">
+					<span className="relative inline-block -rotate-2 font-caveat text-xl font-semibold leading-none tracking-wide text-black dark:text-white sm:text-2xl">
 						losthread
 						<svg
 							aria-hidden="true"
