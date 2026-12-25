@@ -81,7 +81,7 @@ export default function Footer() {
 				<div className="flex w-full items-center gap-4 sm:w-auto">
 					<span className="font-caveat text-lg font-semibold text-black/70 dark:text-white/70 sm:text-xl lg:text-[22px]">Friends</span>
 					<div className="flex items-center -space-x-1.5">
-						{friendLinks.map(({ id, name, username, avatarSrc, href, fallback }) => (
+						{friendLinks.map(({ id, name, username, avatarSrc, href, fallback }, index) => (
 							<a
 								key={id}
 								href={href}
@@ -90,7 +90,10 @@ export default function Footer() {
 								aria-label={`Visit ${fallback}'s portfolio`}
 								className="group/friend relative z-0 rounded-full hover:z-10 focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 							>
-								<Avatar className="size-7 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5">
+								<Avatar
+									className="footer-friend-icon size-7 ring-2 ring-background transition-transform duration-200 group-hover/friend:-translate-y-0.5"
+									style={{ animationDelay: `${index * 40}ms` }}
+								>
 									<AvatarImage
 										src={avatarSrc ?? `https://github.com/${username ?? id}.png?size=80`}
 										alt={`${name}'s avatar`}

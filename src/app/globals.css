@@ -139,6 +139,79 @@
   }
 }
 
+.contribution-skeleton-bone {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.contribution-skeleton-cell {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+}
+
+.contribution-skeleton[aria-busy="true"] .contribution-skeleton-bone::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--foreground) 6%, transparent),
+    transparent
+  );
+  content: "";
+  translate: -100% 0;
+  animation: contribution-skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+}
+
+.contribution-skeleton-grid {
+  position: relative;
+  overflow: hidden;
+}
+
+.contribution-skeleton[aria-busy="true"] .contribution-skeleton-grid::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--foreground) 6%, transparent),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+  translate: -100% 0;
+  animation: contribution-grid-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1)
+    infinite;
+}
+
+@keyframes contribution-skeleton-shimmer {
+  70%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes contribution-grid-shimmer {
+  70%,
+  100% {
+    translate: 450% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contribution-skeleton[aria-busy="true"] .contribution-skeleton-bone::after {
+    display: none;
+    animation: none;
+  }
+
+  .contribution-skeleton[aria-busy="true"] .contribution-skeleton-grid::after {
+    display: none;
+    animation: none;
+  }
+}
+
 @property --splash-r {
   syntax: "<length>";
   inherits: false;
@@ -203,6 +276,18 @@
   animation: home-name-character-in 600ms ease-out both;
 }
 
+.page-reveal-ready .home-subheading {
+  animation: none;
+}
+
+.page-reveal-ready .home-subheading-character {
+  animation: page-reveal-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-reveal-ready .footer-friend-icon {
+  animation: page-reveal-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @keyframes home-name-character-in {
   from {
     opacity: 0;
@@ -247,6 +332,14 @@
     animation: none;
     opacity: 1;
     filter: none;
+  }
+
+  .home-subheading-character {
+    animation: none;
+  }
+
+  .footer-friend-icon {
+    animation: none;
   }
 }
 

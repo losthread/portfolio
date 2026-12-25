@@ -49,6 +49,8 @@ function isContributionResponse(value: unknown): value is ContributionResponse {
 // GitHub's own proportions: 10px squares on a 13px pitch.
 const CELL = 10;
 const PITCH = 13;
+const SKELETON_WEEKS = 53;
+const SKELETON_DAYS = 365;
 // Per column, so the whole year sweeps in under half a second (53 x 8ms)
 // and reads as one left-to-right gesture rather than 53 separate ones.
 const STAGGER_MS = 8;
@@ -345,6 +347,86 @@ const Cell = memo(function Cell({
   );
 });
 
+function ContributionSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      className="contribution-skeleton mt-2 flex w-full max-w-full flex-col gap-4"
+    >
+      <span className="sr-only">Loading GitHub contributions...</span>
+      <div
+        aria-hidden
+        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-jetbrains-mono text-[13px] sm:text-[15px]"
+      >
+        <div className="flex min-h-[18px] items-center gap-1">
+          <span className="contribution-skeleton-bone h-3 w-6 rounded-full" />
+          <span className="contribution-skeleton-bone h-3 w-[190px] rounded-full sm:w-[265px]" />
+        </div>
+        <span className="contribution-skeleton-bone ml-auto h-3 w-[58px] rounded-full sm:w-[68px]" />
+      </div>
+
+      <div
+        aria-hidden
+        className="relative flex w-fit max-w-full text-xs text-muted-foreground"
+      >
+        <div className="mt-[23px] mr-[5px] flex shrink-0 flex-col">
+          {["", "Mon", "", "Wed", "", "Fri", ""].map((day, i) => (
+            <span key={i} style={{ height: PITCH, lineHeight: `${CELL}px` }}>
+              {day}
+            </span>
+          ))}
+        </div>
+        <div className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain p-[3px]">
+          <div
+            style={{
+              width: SKELETON_WEEKS * PITCH - (PITCH - CELL),
+            }}
+          >
+            <div className="relative h-5">
+              {Array.from({ length: 12 }, (_, month) => (
+                <span
+                  key={month}
+                  className="contribution-skeleton-bone absolute top-0 h-3 w-5 rounded-full"
+                  style={{
+                    left:
+                      Math.round((month * (SKELETON_WEEKS - 5)) / 11) * PITCH,
+                  }}
+                />
+              ))}
+            </div>
+            <div className="contribution-skeleton-grid">
+              <div className="flex flex-col" style={{ gap: PITCH - CELL }}>
+                {Array.from({ length: 7 }, (_, day) => (
+                  <div key={day} className="flex" style={{ gap: PITCH - CELL }}>
+                    {Array.from({ length: SKELETON_WEEKS }, (_, week) => {
+                      if (week * 7 + day >= SKELETON_DAYS) {
+                        return (
+                          <div
+                            key={week}
+                            role="presentation"
+                            style={{ width: CELL }}
+                          />
+                        );
+                      }
+                      return (
+                        <span
+                          key={week}
+                          className="contribution-skeleton-cell size-[10px] shrink-0 rounded-[2px]"
+                        />
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function ContributionHeatmapSection() {
   const [contributionData, setContributionData] = useState<ContributionResponse | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -388,11 +470,7 @@ export default function ContributionHeatmapSection() {
   }
 
   if (!contributionData) {
-    return (
-      <p role="status" className="mt-2 text-sm text-muted-foreground">
-        Loading GitHub contributions...
-      </p>
-    );
+    return <ContributionSkeleton />;
   }
 
   return (

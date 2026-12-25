@@ -40,8 +40,20 @@ export default function Home() {
               ))}
             </span>
           </h1>
-          <h2 className="font-jetbrains-mono text-left text-xs leading-[1.3] md:text-sm lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">
-            Software Engineer &amp; Security Researcher
+          <h2 className="home-subheading font-jetbrains-mono text-left text-xs leading-[1.3] md:text-sm lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">
+            {Array.from("Software Engineer & Security Researcher").map((character, index) =>
+              character === " " ? (
+                <span key={index}> </span>
+              ) : (
+                <span
+                  key={index}
+                  className="home-subheading-character inline-block"
+                  style={{ animationDelay: `${index * 12}ms` }}
+                >
+                  {character}
+                </span>
+              ),
+            )}
           </h2>
         </div>
       </div>
