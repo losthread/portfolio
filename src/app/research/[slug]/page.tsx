@@ -5,7 +5,6 @@ import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { researchWriteups } from "@/lib/research";
-import { HoverPreviewLink } from "@/components/hover-preview-link";
 
 type ResearchWriteupPageProps = {
   params: Promise<{ slug: string }>;
@@ -48,14 +47,6 @@ export default async function ResearchWriteupPage({
                 <time dateTime={writeup.dateTime}>{writeup.date}</time>
               </h1>
             ),
-            a: ({ href, title, children }) =>
-              href ? (
-                <HoverPreviewLink href={href} title={title}>
-                  {children}
-                </HoverPreviewLink>
-              ) : (
-                <a>{children}</a>
-              ),
           }}
         >
           {markdown}

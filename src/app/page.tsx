@@ -4,7 +4,7 @@ import { Mail } from "lucide-react";
 import ContributionHeatmapSection from "@/components/contribution-heatmap";
 
 const profileLinks = [
-  { label: "Resume", href: "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+  { label: "Resume", href: "/resume" },
   { label: "Mail", href: "mailto:Parthnaik.office@gmail.com" },
   { label: "GitHub", href: "https://github.com/losthread" },
   { label: "X", href: "https://x.com/losthr3ad" },
@@ -40,7 +40,7 @@ export default function Home() {
               ))}
             </span>
           </h1>
-          <h2 className="font-jetbrains-mono text-left text-xs leading-none md:text-sm lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">
+          <h2 className="font-jetbrains-mono text-left text-xs leading-[1.3] md:text-sm lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">
             Software Engineer &amp; Security Researcher
           </h2>
         </div>
@@ -67,36 +67,53 @@ export default function Home() {
       </div>
 
       <nav aria-label="Profile links" className="flex flex-wrap gap-2">
-        {profileLinks.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            target={href.startsWith("mailto:") ? undefined : "_blank"}
-            rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
-            className={`${profileLinkClass} ${
-              label === "Resume"
-                ? "bg-black text-white shadow-[inset_0_0_0_1px_var(--border)] hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
-                : label === "Mail"
-                  ? "bg-black/5 text-black shadow-[inset_0_0_0_1px_var(--border)] hover:bg-black/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
-                  : "bg-transparent text-black dark:text-white"
-            } ${label === "X" ? "-ml-2" : ""} ${
-              label === "GitHub" || label === "X" ? "group/profile-icon" : ""
-            }`}
-          >
-            {label === "Mail" && <Mail className="size-3.5" aria-hidden="true" />}
-            {(label === "GitHub" || label === "X") && (
-              <Image
-                src={label === "GitHub" ? "/github.svg" : "/twitter.svg"}
-                alt=""
-                width={24}
-                height={24}
-                className="size-6 opacity-60 transition-opacity duration-150 group-hover/profile-icon:opacity-100 group-focus-visible/profile-icon:opacity-100 dark:invert"
-              />
-            )}
-            {(label === "Resume" || label === "Mail") && label}
-          </a>
-        ))}
+        {profileLinks.map(({ label, href }) => {
+          const className = `${profileLinkClass} ${
+            label === "Resume"
+              ? "bg-black text-white shadow-[inset_0_0_0_1px_var(--border)] hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+              : label === "Mail"
+                ? "bg-black/5 text-black shadow-[inset_0_0_0_1px_var(--border)] hover:bg-black/10 dark:bg-white/10 dark:text-white dark:hover:bg-white/15"
+                : "bg-transparent text-black dark:text-white"
+          } ${label === "X" ? "-ml-2" : ""} ${
+            label === "GitHub" || label === "X" ? "group/profile-icon" : ""
+          }`;
+          const content = (
+            <>
+              {label === "Mail" && <Mail className="size-3.5" aria-hidden="true" />}
+              {(label === "GitHub" || label === "X") && (
+                <Image
+                  src={label === "GitHub" ? "/github.svg" : "/twitter.svg"}
+                  alt=""
+                  width={24}
+                  height={24}
+                  className="size-6 opacity-60 transition-opacity duration-150 group-hover/profile-icon:opacity-100 group-focus-visible/profile-icon:opacity-100 dark:invert"
+                />
+              )}
+              {(label === "Resume" || label === "Mail") && label}
+            </>
+          );
+
+          if (label === "Resume") {
+            return (
+              <Link key={label} href={href} aria-label={label} className={className}>
+                {content}
+              </Link>
+            );
+          }
+
+          return (
+            <a
+              key={label}
+              href={href}
+              aria-label={label}
+              target={href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
+              className={className}
+            >
+              {content}
+            </a>
+          );
+        })}
       </nav>
 
       <ContributionHeatmapSection />

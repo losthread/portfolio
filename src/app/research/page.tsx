@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { researchWriteups } from "@/lib/research";
-import { HoverPreviewLink } from "@/components/hover-preview-link";
 
 const categories = [
   ...new Set(researchWriteups.map(({ category }) => category)),
@@ -25,16 +25,14 @@ export default function Research() {
             <h2 className="font-caveat text-2xl font-semibold tracking-wide sm:text-3xl lg:text-3xl">
               {category}
             </h2>
-            <ul className="links-list flex flex-col gap-0 font-sans text-[15px] leading-relaxed text-black/75 dark:text-white/75 lg:text-base">
+            <ul className="links-list flex flex-col gap-0 font-sans text-sm leading-relaxed text-black/75 dark:text-white/75 sm:text-[15px] lg:text-base">
               {researchWriteups
                 .filter((writeup) => writeup.category === category)
                 .map((writeup) => (
                   <li key={writeup.slug} className="page-reveal-link">
-                    <HoverPreviewLink
+                    <Link
                       href={`/research/${writeup.slug}`}
-                      title={writeup.title}
                       className="flex w-full items-center justify-between gap-4 py-1 text-black/75 transition-colors duration-300 ease-in-out dark:text-white/75"
-                      wrapClassName="block w-full"
                     >
                       <span className="underline decoration-[0.5px] decoration-black/30 underline-offset-4 dark:decoration-white/30">
                         {writeup.title}
@@ -45,7 +43,7 @@ export default function Research() {
                       >
                         {writeup.date}
                       </time>
-                    </HoverPreviewLink>
+                    </Link>
                   </li>
                 ))}
             </ul>
