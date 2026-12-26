@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
@@ -9,6 +10,8 @@ const profileLinks = [
   { label: "GitHub", href: "https://github.com/losthread" },
   { label: "X", href: "https://x.com/losthr3ad" },
 ];
+
+const subheadingWords = "Developer & Security Researcher".split(" ");
 
 const profileLinkClass =
   "page-reveal-link inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-[transform,background-color,opacity] duration-150 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
@@ -41,26 +44,37 @@ export default function Home() {
             </span>
           </h1>
           <h2 className="home-subheading font-jetbrains-mono text-left text-xs leading-[1.3] md:text-sm lg:text-base opacity-75 font-medium text-black dark:text-white dark:opacity-100">
-            {Array.from("Software Engineer & Security Researcher").map((character, index) =>
-              character === " " ? (
-                <span key={index}> </span>
-              ) : (
-                <span
-                  key={index}
-                  className="home-subheading-character inline-block"
-                  style={{ animationDelay: `${index * 12}ms` }}
-                >
-                  {character}
-                </span>
-              ),
-            )}
+            {subheadingWords.map((word, wordIndex) => {
+              const characterOffset = subheadingWords
+                .slice(0, wordIndex)
+                .reduce((total, previousWord) => total + previousWord.length + 1, 0);
+
+              return (
+                <Fragment key={word}>
+                  <span className="inline-block whitespace-nowrap">
+                    {Array.from(word).map((character, characterIndex) => (
+                      <span
+                        key={characterIndex}
+                        className="home-subheading-character inline-block"
+                        style={{
+                          animationDelay: `${(characterOffset + characterIndex) * 12}ms`,
+                        }}
+                      >
+                        {character}
+                      </span>
+                    ))}
+                  </span>
+                  {wordIndex < subheadingWords.length - 1 ? " " : null}
+                </Fragment>
+              );
+            })}
           </h2>
         </div>
       </div>
 
       <div className="mt-2 flex flex-col gap-3 font-sans text-[15px] leading-normal opacity-100 text-black/70 dark:text-white/70 sm:mt-0 lg:gap-4 lg:text-base">
         <p>
-          I&apos;m Parth Naik, a 17-year-old <Link href="/projects" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">software engineer</Link> and <Link href="/research" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">cybersecurity researcher</Link> with a knack for open source software.
+          I&apos;m Parth Naik, a 17-year-old <Link href="/projects" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">developer</Link> and <Link href="/research" className="text-black underline decoration-black/50 decoration-1 underline-offset-4 dark:text-white dark:decoration-white/30">cybersecurity researcher</Link> with a knack for open source software.
           I enjoy recreational programming - bonus if my work ends up being useful.
           Outside of building things, I spend a fair bit of time breaking them.
         </p>
