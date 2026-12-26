@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar";
 import { PaintStrokes } from "@/components/paint-strokes";
 import { DarkModeSnowfall } from "@/components/snowfall-background";
+import { LightModeSakuraRain } from "@/components/light-mode-sakura-rain";
 import Footer from "@/components/footer";
 import { PageReveal } from "@/components/page-reveal";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <PaintStrokes />
           <DarkModeSnowfall />
-          <main className="mx-auto flex w-full flex-1 flex-col gap-2 px-2 sm:px-5 md:px-6 lg:max-w-[672px] lg:gap-5 lg:px-2">
+          <LightModeSakuraRain />
+          <main className="relative z-10 mx-auto flex w-full flex-1 flex-col gap-2 px-2 sm:px-5 md:px-6 lg:max-w-[672px] lg:gap-5 lg:px-2">
             <Navbar />
             <PageReveal>{children}</PageReveal>
             <PageReveal triggerOnView>
