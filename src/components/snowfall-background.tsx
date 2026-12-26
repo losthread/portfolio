@@ -13,7 +13,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useTheme } from "next-themes";
-import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useIsPhone, useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
 interface Snowflake {
@@ -42,13 +42,14 @@ const getServerMountedSnapshot = () => false;
 export function DarkModeSnowfall() {
   const { resolvedTheme } = useTheme();
   const reduceMotion = useReducedMotion();
+  const isPhone = useIsPhone();
   const mounted = useSyncExternalStore(
     subscribeToMount,
     getMountedSnapshot,
     getServerMountedSnapshot,
   );
 
-  if (!mounted || resolvedTheme !== "dark" || reduceMotion) return null;
+  if (!mounted || isPhone || resolvedTheme !== "dark" || reduceMotion) return null;
   return <SnowfallBackground />;
 }
 

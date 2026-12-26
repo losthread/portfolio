@@ -2,11 +2,13 @@
 
 import { SakuraRain } from "sakura-rain/react";
 import { useTheme } from "next-themes";
+import { useIsPhone } from "@/hooks/use-reduced-motion";
 
 export function LightModeSakuraRain() {
   const { resolvedTheme } = useTheme();
+  const isPhone = useIsPhone();
 
-  if (resolvedTheme !== "light") return null;
+  if (isPhone || resolvedTheme !== "light") return null;
 
   return (
     <SakuraRain
