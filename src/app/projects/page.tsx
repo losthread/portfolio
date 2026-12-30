@@ -18,9 +18,16 @@ const projects = [
     lightImage: "/vanguard-light.png",
   },
   {
+    title: "Gameboy Emulator",
+    description: "An emulator for the original 1989 Game Boy in c++ with all 512 opcodes keyboard input, audio and graphics (SDL3).",
+    technologies: ["C++", "CMake", "SDL3"],
+    github: "https://github.com/losthread/gameboy-emulator",
+    image: "/gbe.png",
+  },
+  {
     title: "CHIP-8 Emulator",
     description: "A CHIP-8 Emulator written in c++ with all 35 opcodes and SDL3 for graphics. Keyboard input and sound supported.",
-    technologies: ["C++"],
+    technologies: ["C++", "SDL3"],
     github: "https://github.com/losthread/chip8-emulator",
     image: "/chip8.png",
   },
