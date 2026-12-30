@@ -8,15 +8,21 @@ const categories = [
 export default function Research() {
   return (
     <section className="flex flex-col gap-8 lg:pl-3">
-      <h1 className="group relative inline-flex w-fit self-start px-3 py-1 sm:py-0.5 -rotate-1 font-caveat text-[32px] leading-[1.1] font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0 dark:text-white lg:px-4 lg:py-1.5 lg:text-[42px]">
-        <span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
-        <span className="relative z-10">Research</span>
-      </h1>
-
-      <div>
-        <p className="font-jetbrains-mono text-left text-sm font-normal opacity-75 dark:text-white dark:opacity-100 sm:text-[15px] lg:text-base">
-          Security Research writeups.
-        </p>
+      <div className="flex flex-col gap-3">
+        <Link
+          href="/"
+          className="page-reveal-link w-fit font-sans text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          ← Home
+        </Link>
+        <div className="flex flex-col gap-4">
+          <h1 className="w-fit self-start font-caveat text-[32px] leading-[1.1] font-semibold tracking-wide text-foreground dark:text-white/80 lg:text-[42px]">
+            Research
+          </h1>
+          <p className="font-jetbrains-mono text-left text-sm font-normal opacity-75 dark:text-white/70 dark:opacity-100 sm:text-[15px] lg:text-base">
+            Security Research writeups.
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-8">

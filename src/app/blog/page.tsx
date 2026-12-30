@@ -1,26 +1,52 @@
-import { BlogCard } from "@/components/blog-card";
+import Link from "next/link";
 import { getBlogPosts } from "@/lib/blog";
 
 export default async function Blog() {
 	const blogs = await getBlogPosts();
 
 	return (
-		<section className="flex flex-col gap-6 lg:pl-3">
-			<div className="flex flex-col gap-1">
-				<h1 className="group relative inline-flex w-fit self-start px-3 py-1 sm:py-0.5 lg:px-4 lg:py-1.5 -rotate-1 font-caveat mb-4 text-[32px] leading-[1.1] lg:text-[42px] font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0 dark:text-white">
-					<span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
-					<span className="relative z-10">Blogs</span>
-				</h1>
-				{blogs.length === 0 ? (
-					<p className="mt-4 font-sans text-[15px] opacity-75 dark:text-white/70 dark:opacity-100 lg:text-base">No blogs yet.</p>
-				) : (
-					<div className="mt-4 grid gap-13">
-						{blogs.map((blog) => (
-							<BlogCard key={blog.title} {...blog} />
-						))}
-					</div>
-				)}
+		<section className="flex flex-col gap-8 lg:pl-3">
+			<div className="flex flex-col gap-3">
+				<Link
+					href="/"
+					className="page-reveal-link w-fit font-sans text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+				>
+					← Home
+				</Link>
+				<div className="flex flex-col gap-4">
+					<h1 className="w-fit self-start font-caveat text-[32px] leading-[1.1] font-semibold tracking-wide text-foreground dark:text-white/80 lg:text-[42px]">
+						Blogs
+					</h1>
+					<p className="font-jetbrains-mono text-sm leading-relaxed opacity-75 dark:text-white/70 dark:opacity-100 sm:text-[15px] lg:text-base">
+						Thoughts on programming, systems, security, and things I&apos;m learning.
+					</p>
+				</div>
 			</div>
+
+			{blogs.length === 0 ? (
+				<p className="font-sans text-[15px] opacity-75 dark:text-white/70 dark:opacity-100 lg:text-base">No blogs yet.</p>
+			) : (
+				<div className="border-y border-border">
+					{blogs.map((blog) => (
+						<article key={blog.slug} className="page-reveal-link border-b border-border py-5 last:border-b-0 sm:py-6">
+							<time
+								dateTime={blog.dateTime}
+								className="mb-2 block font-sans text-[10px] font-normal uppercase tracking-[0.06em] text-muted-foreground dark:text-white/55 sm:text-xs"
+							>
+								{blog.date}
+							</time>
+							<h2 className="font-sans text-lg font-normal leading-snug text-foreground/80 sm:text-xl dark:text-white/75">
+								<Link
+									href={`/blog/${blog.slug}`}
+									className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground dark:text-white"
+								>
+									{blog.title}
+								</Link>
+							</h2>
+						</article>
+					))}
+				</div>
+			)}
 		</section>
 	);
 }

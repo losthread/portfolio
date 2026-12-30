@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 
 const projects = [
@@ -70,14 +71,21 @@ const projects = [
 export default function Projects() {
   return (
     <section className="flex flex-col gap-6 lg:pl-3">
-      <div className="flex flex-col gap-1">
-        <h1 className="group relative inline-flex w-fit self-start px-3 py-1 sm:py-0.5 lg:px-4 lg:py-1.5 sm:mb-4 -rotate-1 font-caveat text-[32px] leading-[1.1] lg:text-[42px] font-semibold tracking-wide transition-transform duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 dark:hover:translate-x-0 dark:hover:translate-y-0">
-          <span className="pointer-events-none absolute inset-0 -z-10 -rotate-3 rounded-lg border border-border bg-background shadow-[3px_3px_0_#d8cfbb] transition-shadow duration-300 ease-in-out group-hover:shadow-none dark:bg-card dark:shadow-[3px_3px_0_rgba(0,0,0,0.35)] lg:shadow-[5px_5px_0_#d8cfbb] lg:dark:shadow-[4px_4px_0_rgba(0,0,0,0.35)] dark:group-hover:shadow-none" />
-          <span className="relative z-10 ">Builds</span>
-        </h1>
-        <p className="font-jetbrains-mono text-sm leading-relaxed opacity-75 mt-4 sm:text-[15px] dark:leading-[1.75] lg:text-base">
-          A collection of things I have built and worked on.
-        </p>
+      <div className="flex flex-col gap-3">
+        <Link
+          href="/"
+          className="page-reveal-link w-fit font-sans text-sm text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          ← Home
+        </Link>
+        <div className="flex flex-col gap-4">
+          <h1 className="w-fit self-start font-caveat text-[32px] leading-[1.1] font-semibold tracking-wide text-foreground dark:text-white/80 lg:text-[42px]">
+            Builds
+          </h1>
+          <p className="font-jetbrains-mono text-sm leading-relaxed opacity-75 sm:text-[15px] dark:leading-[1.75] lg:text-base">
+            A collection of things I have built and worked on.
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-10">
