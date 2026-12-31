@@ -38,7 +38,7 @@ export default async function Blog() {
 							<h2 className="font-sans text-lg font-normal leading-snug text-foreground/80 sm:text-xl dark:text-white/75">
 								<Link
 									href={`/blog/${blog.slug}`}
-									className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground dark:text-white"
+									className="underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground dark:text-white/70"
 								>
 									{blog.title}
 								</Link>

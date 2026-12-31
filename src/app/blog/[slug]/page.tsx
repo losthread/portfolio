@@ -35,7 +35,7 @@ export default async function BlogPost({ params }: BlogPageProps) {
       >
         ← Blogs
       </Link>
-      <div className="research-markdown">
+      <div className="research-markdown blog-markdown">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
