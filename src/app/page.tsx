@@ -88,7 +88,7 @@ export default function Home() {
 
         <p>
           Apart from tech - I enjoy playing football, chess, watching anime and listening to music.
-          My worldview leans heavily on philosophical pessimism and absurdism, and I think human limitations are too annoying.
+          My worldview leans heavily on philosophical pessimism and absurdism.
         </p>
       </div>
 
